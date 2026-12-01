@@ -274,6 +274,21 @@ The CLI Dockerfile copies `config/` at build time, so **rebuild the CLI image af
 
 Model availability and API pricing may change. Confirm your account's accessible models and the provider's current pricing before live runs. For the exact experiment modes, use `uv run lab-cli <lab_id> --help`.
 
+## Phase 3 — validation readiness
+
+The offline ten-lab validation matrix checks committed CLI registration, lab guides,
+test-file presence and the safe default API execution gate. It does **not** claim
+that the tests passed or that real provider metrics have been verified.
+
+```powershell
+uv run python -m lab_core.validation_matrix --strict --format md
+uv run python -m lab_core.validation_matrix --format json
+```
+
+Review [the live validation plan](docs/live-validation-matrix.md) before
+approving any real API benchmark. CI runs only the offline readiness audit and
+offline tests; it never opts into billable Groq requests.
+
 ## Tests, CI, and security
 
 ```powershell
