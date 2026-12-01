@@ -70,7 +70,7 @@ def test_cli_json_and_markdown_are_deterministic_and_never_claim_live_success(ca
     assert rendered == render_markdown(report)
     assert "not_assessed" in rendered
     assert "static offline inventory" in rendered.lower()
-    assert rendered.count("| lab") == 11  # header plus 10 rows
+    assert rendered.count("| lab") == 10  # one row for each laboratory
 
 
 def test_strict_mode_fails_only_scaffolding_not_lack_of_live_runs(tmp_path, capsys):
