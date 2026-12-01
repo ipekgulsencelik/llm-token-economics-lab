@@ -289,6 +289,23 @@ Review [the live validation plan](docs/live-validation-matrix.md) before
 approving any real API benchmark. CI runs only the offline readiness audit and
 offline tests; it never opts into billable Groq requests.
 
+## Phase 3 — Offline live-experiment preflight
+
+Before any separately approved real Groq run, inspect configured per-lab
+limits, referenced model IDs and the age of the *recorded* price checks:
+
+```powershell
+uv run python -m lab_core.live_preflight --strict
+uv run python -m lab_core.live_preflight --require-fresh-pricing
+```
+
+The first command checks structural safeguards; the second additionally
+requires price records within the configured 30-day age policy. Neither
+command performs provider calls or verifies current Groq prices/model access.
+See the [offline preflight guide](docs/offline-live-preflight.md) and
+[ten-lab validation matrix](docs/live-validation-matrix.md). Real API calls
+remain explicitly opt-in and are not run by CI.
+
 ## Tests, CI, and security
 
 ```powershell

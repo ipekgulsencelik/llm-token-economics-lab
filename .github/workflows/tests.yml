@@ -30,5 +30,7 @@ jobs:
         run: uv run python -m lab_core.experiment_comparison --help
       - name: Verify ten-lab offline validation readiness and live safety default
         run: uv run python -m lab_core.validation_matrix --strict --format md
+      - name: Audit live-lab budget and pricing structure offline
+        run: uv run python -m lab_core.live_preflight --strict --format md
       - name: Run offline tests
         run: uv run pytest -q
