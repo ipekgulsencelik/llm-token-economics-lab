@@ -19,11 +19,27 @@ referenced model has a local pricing entry, and that the recorded
 pricing dates and nonnegative finite prices are structurally valid. The
 command also prints `execution.live_api_enabled` from the inspected file.
 
-For this repository's current recorded price dates (**2026-10-21**), a
-**2026-12-01** audit with a 30-day age threshold reports them as **stale**.
-This is not a claim that Groq's current prices or model availability have
-been checked. To request a nonzero exit code for aged-out price records,
-use:
+The GPT-OSS 20B/120B public model rates were checked against **Groq's
+official documentation on 2026-12-01**. With this version of
+`config/default.toml`, the check on that date shows those selected model
+price records as freshly recorded. The old 2026-10-21 price assumptions
+were replaced rather than merely having their dates reset.
+
+Public prices (USD per 1M tokens, standard API input / cached input / output):
+- `openai/gpt-oss-20b`: **$0.17 / $0.09 / $0.36**
+- `openai/gpt-oss-120b`: **$0.33 / $0.17 / $0.71**
+
+Sources: [20B model page](https://console.groq.com/docs/model/openai/gpt-oss-20b),
+[120B model page](https://console.groq.com/docs/model/openai/gpt-oss-120b)
+and [Groq supported models](https://console.groq.com/docs/models).
+The model pages display rounded cached-token prices, while the
+[prompt caching guide](https://console.groq.com/docs/prompt-caching)
+describes a 50% cached-input discount. This is a documented published
+estimate, not confirmation of contract-specific billing or account
+permissions. The `models.list()` endpoint and your Groq account's billing
+settings should still be checked before an explicitly approved live run.
+
+If a recorded price is aged out again, require a nonzero exit code with:
 
 ```powershell
 uv run python -m lab_core.live_preflight --require-fresh-pricing
