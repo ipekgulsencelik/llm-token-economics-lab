@@ -38,16 +38,15 @@ max_concurrent_requests = 5
 
 # Pricing is USD per 1,000,000 tokens.
 #
-# These numbers were cross-checked against several third-party Groq pricing
-# trackers (morphllm.com/groq-pricing, cloudzero.com/blog/groq-pricing,
-# trevorfox.com's per-model calculators) on price_verified_date below, which
-# agreed with each other. They were NOT confirmed by scraping Groq's own
-# pricing page directly (it is JS-rendered and could not be read as static
-# content during this project's research). RE-VERIFY against
-# https://groq.com/pricing or https://console.groq.com/docs/models before
-# relying on these for any real financial decision -- prices change, and
-# this project's own safety rails (live_api_enabled + --live) are what
-# actually protect against unwanted spend, not these numbers.
+# GPT-OSS model prices were rechecked against Groq's official model pages
+# and supported-model index on 2026-12-01. Source URLs are beside the
+# corresponding records. These publicly displayed prices are estimates
+# for this lab; account-specific contracts/tiers and actual bills can differ.
+# Never treat a price_verified_date or cost ceiling as authorization to run
+# live experiments. Explicit --live AND execution.live_api_enabled are required.
+#
+# The legacy Llama entries below are HISTORICAL third-party estimates from
+# 2026-10-21 and are not refreshed or endorsed for current use.
 [pricing.models."llama-3.1-8b-instant"]
 input_per_1m_usd = 0.05
 output_per_1m_usd = 0.08
@@ -60,18 +59,21 @@ output_per_1m_usd = 0.79
 cached_input_per_1m_usd = 0.0 # not a caching-capable model
 price_verified_date = "2026-10-21"
 
-# Prompt caching (Lab03) is currently only supported on these three models.
+# Groq public model page: https://console.groq.com/docs/model/openai/gpt-oss-20b
+# The official cache rate is displayed rounded to $0.09/1M on that page.
 [pricing.models."openai/gpt-oss-20b"]
-input_per_1m_usd = 0.075
-output_per_1m_usd = 0.30
-cached_input_per_1m_usd = 0.0375
-price_verified_date = "2026-10-21"
+input_per_1m_usd = 0.17
+output_per_1m_usd = 0.36
+cached_input_per_1m_usd = 0.09
+price_verified_date = "2026-12-01"
 
+# Groq public model page: https://console.groq.com/docs/model/openai/gpt-oss-120b
+# The official cache rate is displayed rounded to $0.17/1M on that page.
 [pricing.models."openai/gpt-oss-120b"]
-input_per_1m_usd = 0.15
-output_per_1m_usd = 0.60
-cached_input_per_1m_usd = 0.075
-price_verified_date = "2026-10-21"
+input_per_1m_usd = 0.33
+output_per_1m_usd = 0.71
+cached_input_per_1m_usd = 0.17
+price_verified_date = "2026-12-01"
 
 [lab05]
 # Small/fast vs large/capable model pair used by the model-routing experiments.
