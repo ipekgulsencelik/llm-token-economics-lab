@@ -306,6 +306,22 @@ See the [offline preflight guide](docs/offline-live-preflight.md) and
 [ten-lab validation matrix](docs/live-validation-matrix.md). Real API calls
 remain explicitly opt-in and are not run by CI.
 
+## Phase 3 — Run-specific budget previews (Lab05 and Lab06)
+
+The offline configuration audit confirms that budget fields exist; the
+run-specific preview goes further by using the actual experiment matrices
+to estimate planned logical API calls, model selection and approximate cost
+without sending a request:
+
+```powershell
+uv run python -m lab_core.run_preflight --lab lab05 --profile pilot --experiment all --strict
+uv run python -m lab_core.run_preflight --lab lab06 --profile default --experiment all --strict
+```
+
+The scope is **Lab05/Lab06 only** for this initial version. These are
+heuristic estimated costs, not a spending guarantee, and they never
+authorize live execution. See the [run-specific preflight guide](docs/run-specific-preflight.md).
+
 ## Tests, CI, and security
 
 ```powershell
