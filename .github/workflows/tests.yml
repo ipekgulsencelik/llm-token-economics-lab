@@ -32,5 +32,9 @@ jobs:
         run: uv run python -m lab_core.validation_matrix --strict --format md
       - name: Audit live-lab budget and pricing structure offline
         run: uv run python -m lab_core.live_preflight --strict --format md
+      - name: Preview Lab05 and Lab06 experiment budgets without provider calls
+        run: |
+          uv run python -m lab_core.run_preflight --lab lab05 --profile pilot --experiment all --strict
+          uv run python -m lab_core.run_preflight --lab lab06 --profile default --experiment all --strict
       - name: Run offline tests
         run: uv run pytest -q
